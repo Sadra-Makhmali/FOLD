@@ -45,7 +45,7 @@ until it is replaced.
 |---|---|---|
 | Developer name | `privacy/index.html` ("made and published by"), `press/index.html` (fact sheet), `credits/index.html`, and the `author` field of the structured data in `index.html` | Filled in: **Sadra Makhmali**. It should match the seller name shown on the App Store. |
 | Contact address | the footer "Contact" link on all six pages, plus two visible email links each in `privacy/`, `support/` and `press/` (18 occurrences) | Filled in: `sadramakhmali.sm@gmail.com`. Every `mailto:` link also sets the subject to "FOLD", which makes the messages easy to filter. |
-| `APP_STORE_ID` | `index.html`, inside a commented-out `<meta name="apple-itunes-app">` | **Still a placeholder.** Use the numeric Apple ID of the app (App Store Connect → App Information), then remove the comment markers around that line to turn on the Safari Smart App Banner. |
+| App Store ID | `index.html`, `<meta name="apple-itunes-app">` | Filled in: `6836367682`. The Safari Smart App Banner is on. |
 
 The contact address is a personal Gmail address and is public on the site. To switch to an address
 on the domain later (for example `support@foldgame.app`), replace it everywhere in one go (macOS):
@@ -73,7 +73,7 @@ changes.
 | `assets/img/apple-touch-icon.png`, `favicon-192.png`, `favicon.ico` | Small icons. `favicon-192.png` is also the mark next to "FOLD" in the header and footer | Made from the app icon (commands below) |
 | `assets/img/og-image.png` | 1200 × 630 link-preview image | Copy of `Store/website/link-preview-1200x630.png` |
 | `assets/img/world.jpg` | The five islands, shown above the realm cards (1920 × 823) | JPEG made from `Store/header/header-3840x1646.png` |
-| `assets/img/key-art.jpg` | The painting shown in the "Coming soon" block | JPEG made from `Art/header/key-art.png` |
+| `assets/img/key-art.jpg` | The painting shown in the download block | JPEG made from `Art/header/key-art.png` |
 
 The gallery captions and `alt` texts in `index.html` and `press/index.html` describe these nine
 scenes in this order. If a screenshot shows something else, edit the text to match.
@@ -96,17 +96,21 @@ sips -Z 192 assets/img/app-icon.png --out assets/img/favicon-192.png
 
 (`favicon.ico` is a 32 × 32 PNG wrapped as an ICO. Any favicon generator can remake it, or leave it.)
 
-### 3. Things to change on launch day
+### 3. Launch day (done on 2026-12-01)
 
-| What | Where | Change to |
+The game went live on the App Store on 30 November 2026:
+<https://apps.apple.com/app/fold-lumis-paper-world/id6836367682> (Apple ID `6836367682`). The link
+has no country in it, so every visitor lands in their own storefront.
+
+| What | Where | State |
 |---|---|---|
-| App Store badge | `index.html`, two blocks marked `APP STORE BADGE SLOT` (hero and bottom of the page) | See "App Store badge" below. |
-| App Store link in the fact sheet | `press/index.html`, marked `APP STORE LINK SLOT` | Set `href` to the App Store URL and the text to "Download on the App Store". |
-| "Coming soon to the App Store" heading and the line under it | `index.html`, section `id="download"` | For example "Get FOLD on the App Store". |
-| Release date "To be announced" | `press/index.html` fact sheet | The release date. |
-| Smart App Banner | `index.html` `<head>` | See `APP_STORE_ID` above. |
-| Privacy policy effective date | `privacy/index.html`, `<time datetime="2026-11-18">18 November 2026</time>` | The date you publish, and again whenever the policy changes. |
-| `lastmod` dates | `sitemap.xml` | The date of the last change. |
+| App Store button | `index.html`, hero and section `id="download"` | Links to the store. Still the site's own button, see "App Store badge" below. |
+| Fact sheet | `press/index.html` | Store link, release date and age rating (4+) filled in. |
+| Smart App Banner | `index.html` `<head>`, `<meta name="apple-itunes-app">` | On. Safari on iPhone shows it. |
+| Structured data | `index.html` | `installUrl` and `datePublished` added. |
+
+Still to keep current: the privacy policy's effective date when the policy changes, and the
+`lastmod` dates in `sitemap.xml`.
 
 ### 4. Music credits
 
@@ -126,8 +130,7 @@ The pages state these as facts. Please check them against the final build:
   or Game Center is added to the game, add a section for each to `privacy/index.html` (and change
   its effective date) and update the "Saving and restoring progress" and "Daily reminder and
   achievements" answers in `support/index.html`.
-* **Age rating.** Not stated anywhere on the site. Add it to the press fact sheet once App Store
-  Connect has assigned one.
+* **Age rating.** 4+, stated in the press fact sheet.
 * **Game facts** used across the site: 5 realms (Forgotten Garden, Crystal Ocean, Sleeping
   Forest, Celestial Observatory, Infinite Archive), 100 story puzzles, 25 chapters, Endless Weave
   expeditions of five puzzles, seven puzzle flavours, starlight, a Daily Discovery, unlimited
@@ -141,7 +144,7 @@ The pages state these as facts. Please check them against the final build:
 ## App Store badge
 
 Apple's "Download on the App Store" badge is official artwork and must not be redrawn, so the site
-ships a neutral "Coming soon" button in its place. When the app is live:
+ships its own plain "Download on the App Store" button instead. To use Apple's badge:
 
 1. Download the badge from Apple's
    [App Store marketing resources](https://developer.apple.com/app-store/marketing/guidelines/)
@@ -149,7 +152,7 @@ ships a neutral "Coming soon" button in its place. When the app is live:
 2. In `index.html`, replace each `<a class="store-badge" …>…</a>` block (there are two) with:
 
    ```html
-   <a class="store-badge-official" href="https://apps.apple.com/app/idAPP_STORE_ID">
+   <a class="store-badge-official" href="https://apps.apple.com/app/fold-lumis-paper-world/id6836367682">
      <img src="assets/img/app-store-badge.svg" alt="Download on the App Store" width="168" height="56">
    </a>
    ```
